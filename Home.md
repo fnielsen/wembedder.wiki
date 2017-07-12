@@ -7,3 +7,7 @@ Welcome to the wembedder wiki!
     tail -f ~/uwsgi.log  # look at web log
 
 Documentation available at https://wikitech.wikimedia.org/wiki/Help:Tool_Labs/Web#python_.28Python3_.2B_Kubernetes.29.
+
+Within the container the default startup of the uwsgi process(es) have the form
+
+    /usr/bin/uwsgi --plugin python,python3 --http-socket :8000 --chdir /data/project/wembedder/www/python/src --logto /data/project/wembedder/uwsgi.log --callable app --manage-script-name --workers 4 --mount /wembedder=/data/project/wembedder/www/python/src/app.py --die-on-term --strict --master --venv /data/project/wembedder/www/python/venv
