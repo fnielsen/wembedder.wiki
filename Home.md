@@ -15,3 +15,7 @@ Within the container the default startup of the uwsgi process(es) have the form
 Get information about a pod:
 
     kubectl describe pod `kubectl get pods | tail -n 1 | awk '{print $1}'`
+
+Get information about a node:
+
+    kubectl describe node `kubectl describe pods -l name=wembedder | head -n 3 | tail -n 1 | awk '{print $2}' | awk -F"/" '{print $1}'`
