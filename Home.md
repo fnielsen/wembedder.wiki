@@ -1,4 +1,4 @@
-Welcome to the wembedder wiki!
+## Setup on Wikimedia Toolforge
 
     become wembedder
     source ~/www/python/venv/bin/activate
@@ -11,3 +11,7 @@ Documentation available at https://wikitech.wikimedia.org/wiki/Help:Tool_Labs/We
 Within the container the default startup of the uwsgi process(es) have the form
 
     /usr/bin/uwsgi --plugin python,python3 --http-socket :8000 --chdir /data/project/wembedder/www/python/src --logto /data/project/wembedder/uwsgi.log --callable app --manage-script-name --workers 4 --mount /wembedder=/data/project/wembedder/www/python/src/app.py --die-on-term --strict --master --venv /data/project/wembedder/www/python/venv
+
+Get information about a pod:
+
+    kubectl describe pod `kubectl get pods | tail -n 1 | awk '{print $1}'`
