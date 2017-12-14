@@ -19,3 +19,7 @@ Get information about a pod:
 Get information about a node:
 
     kubectl describe node `kubectl describe pods -l name=wembedder | head -n 3 | tail -n 1 | awk '{print $2}' | awk -F"/" '{print $1}'`
+
+Login to pod: 
+
+    kubectl exec -it `kubectl describe pods -l name=wembedder | head -n 1 | awk '{print $2}'` -- /bin/bash
