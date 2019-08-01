@@ -1,6 +1,7 @@
 ## Setup on Wikimedia Toolforge
 
     become wembedder
+    webservice --backend=kubernetes python shell
     source ~/www/python/venv/bin/activate
     cd ~/www/python/wembedder ; git pull
     webservice --backend=kubernetes python restart # Takes several minutes
