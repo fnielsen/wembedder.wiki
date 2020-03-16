@@ -25,3 +25,17 @@ Get information about a node:
 Login to pod: 
 
     kubectl exec -it `kubectl describe pods -l name=wembedder | head -n 1 | awk '{print $2}'` -- /bin/bash
+
+## Update of Python version 
+
+    webservice stop
+    webservice --backend=kubernetes python3.7 shell
+    cd ~/www/python
+    python3.7 -m virtualenv -p /usr/bin/python3.7 venv3.7/
+    source venv3.7/bin/activate
+    pip install -r wembedder/requirements.txt
+    rm venv
+    ln -s venv3.7 venv
+    logout
+    webservice --backend=kubernetes -m 2G python3.7 restart
+    tail -f uwsgi.log
