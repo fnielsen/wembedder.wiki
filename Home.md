@@ -1,3 +1,8 @@
+## Status 
+- https://wikitech.wikimedia.org/wiki/Nova_Resource:Tools.wembedder/SAL
+- https://tools.wmflabs.org/k8s-status/namespaces/tool-wembedder/
+- https://grafana-labs.wikimedia.org/d/toolforge-k8s-namespace-resources/kubernetes-namespace-resources?orgId=1&var-namespace=tool-wembedder&refresh=5m
+
 ## Setup on Wikimedia Toolforge
 
     become wembedder
