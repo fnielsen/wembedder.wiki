@@ -9,6 +9,7 @@
     webservice --backend=kubernetes python3.9 shell
     source ~/www/python/venv/bin/activate
     cd ~/www/python/wembedder ; git pull
+    pip install -r ~/www/python/wembedder/requirements.txt
     logout
     webservice --backend=kubernetes python3.9 restart # Takes several minutes
     tail -f ~/uwsgi.log  # look at web log
