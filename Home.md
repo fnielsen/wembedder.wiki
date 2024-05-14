@@ -11,7 +11,7 @@
     cd ~/www/python/wembedder ; git pull
     pip install -r ~/www/python/wembedder/requirements.txt
     logout
-    webservice --backend=kubernetes python3.9 restart # Takes several minutes
+    webservice --backend=kubernetes -m 2G python3.9 restart # Takes several minutes
     tail -f ~/uwsgi.log  # look at web log
 
 Documentation available at https://wikitech.wikimedia.org/wiki/Help:Tool_Labs/Web#python_.28Python3_.2B_Kubernetes.29.
